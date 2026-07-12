@@ -9,6 +9,7 @@ const diseaseRoutes = require('./routes/diseases');
 const symptomRoutes = require('./routes/symptoms');
 const ruleRoutes = require('./routes/rules');
 const diagnoseRoutes = require('./routes/diagnose');
+const regionsRouter = require('./routes/regions');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -30,6 +31,7 @@ app.use('/api/diseases', diseaseRoutes);
 app.use('/api/symptoms', symptomRoutes);
 app.use('/api/rules', ruleRoutes);
 app.use('/api/diagnose', diagnoseRoutes);
+app.use('/api/regions', regionsRouter);
 
 console.log("Routes loaded successfully");
 

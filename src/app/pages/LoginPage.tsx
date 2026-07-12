@@ -77,7 +77,7 @@ export function LoginPage() {
               Login Admin
             </h2>
             <p className="text-sm text-muted-foreground mt-2 text-center">
-              Masukkan akun kredensial untuk mengelola data sistem pakar PadiSehat
+              Masukkan akun kredensial untuk mengelola data sistem pakar PadiWaras
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@padisehat.com"
+                    placeholder="email"
                     className="w-full pl-11 pr-4 py-3.5 bg-input-background/50 border border-primary/10 rounded-2xl focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all text-foreground text-sm placeholder:text-muted-foreground/50"
                   />
                 </div>

@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation, ScrollRestoration } from "react-router";
-import { Wheat, Home, Stethoscope, Book, Settings } from "lucide-react";
+import { Wheat, Home, Stethoscope, Book, Settings, BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
 
 export function Layout() {
@@ -9,13 +9,14 @@ export function Layout() {
     { path: "/", label: "Beranda", icon: Home },
     { path: "/diagnosa", label: "Diagnosa", icon: Stethoscope },
     { path: "/pengetahuan", label: "Pengetahuan", icon: Book },
-    /* { path: "/admin", label: "Admin", icon: Settings }, */
+    { path: "/statistik", label: "Statistik", icon: BarChart3 }, // Tambahkan ini
   ];
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
     return location.pathname.startsWith(path);
   };
+
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -38,7 +39,7 @@ export function Layout() {
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-xl text-primary tracking-tight">
-                  PadiSehat
+                  PadiWaras
                 </span>
                 <span className="text-xs text-muted-foreground -mt-0.5">
                   Sistem Pakar Diagnosa
@@ -104,14 +105,14 @@ export function Layout() {
                 <Wheat className="w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <p className="font-display font-semibold text-primary">PadiSehat</p>
+                <p className="font-display font-semibold text-primary">PadiWaras</p>
                 <p className="text-sm text-muted-foreground">
                   Membantu petani mendiagnosa penyakit padi
                 </p>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2026 PadiSehat. Menggunakan metode Certainty Factor.
+              © 2026 PadiWaras. Menggunakan metode Certainty Factor.
             </p>
           </div>
         </div>

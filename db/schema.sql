@@ -47,3 +47,54 @@ CREATE TABLE IF NOT EXISTS `rules` (
   FOREIGN KEY (`symptom_id`) REFERENCES `symptoms`(`id`) ON DELETE CASCADE,
   CONSTRAINT `disease_symptom_unique` UNIQUE (`disease_id`, `symptom_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+-- Tambahkan tabel regions (kecamatan)
+CREATE TABLE IF NOT EXISTS `regions` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tambahkan tabel diagnosis_history untuk menyimpan riwayat diagnosa
+CREATE TABLE IF NOT EXISTS `diagnosis_history` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `region_id` INT NOT NULL,
+  `disease_id` INT NOT NULL,
+  `certanity` DOUBLE NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`region_id`) REFERENCES `regions`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`disease_id`) REFERENCES `diseases`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Insert data kecamatan Sleman
+INSERT INTO `regions` (`name`) VALUES 
+('Sleman'),
+('Kalasan'),
+('Ngemplak'),
+('Ngaglik'),
+('Mlati'),
+('Depok'),
+('Berbah'),
+('Prambanan'),
+('Seyegan'),
+('Tempel'),
+('Turi'),
+('Pakem'),
+('Cangkringan');
+
+
+
+-- Tambahkan kolom month ke tabel diagnosis_history
+ALTER TABLE `diagnosis_history` 
+ADD COLUMN `month` VARCHAR(7) NULL DEFAULT NULL AFTER `certanity`;
+
+-- Update data existing dengan month dari created_at
+UPDATE `diagnosis_history` 
+SET `month` = DATE_FORMAT(created_at, '%Y-%m') 
+WHERE `month` IS NULL;
+
+-- Buat index untuk performa
+ALTER TABLE `diagnosis_history` 
+ADD INDEX `idx_month` (`month`);
